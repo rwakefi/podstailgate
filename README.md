@@ -57,6 +57,21 @@ Add an object to `games` in `data/schedule.json`:
 - `result`: fill in after the game, e.g. `"W 24-17"`.
 - `gallery`: set to a gallery `slug` (see below) to link "View photos" from the schedule.
 
+### Link preview (the picture when you text or post the link)
+
+Automatic. `scripts/build-og.py` builds a preview card for the next game
+(matchup, date, kickoff, menu) into `assets/img/og/` and updates the preview tags
+in `index.html`. A GitHub Action (`.github/workflows/og-preview.yml`) runs it
+whenever `data/schedule.json` changes and every morning, so the preview rolls to
+the next game after game day and to an off-season card after the last one. Don't
+hand-edit the tags between `og:start` / `og:end` in `index.html`.
+
+For a special game (like Halloween), add `"og": { "image": "assets/img/...", "title": "...", "description": "..." }`
+to that game in `schedule.json`; any field you leave out is generated.
+
+If Facebook keeps showing an old preview, paste the URL into the
+[Sharing Debugger](https://developers.facebook.com/tools/debug/) and hit **Scrape Again**.
+
 ### Change the announcement bar
 
 In `data/site.json`, set `"announcement"` to any text (empty string hides the bar).

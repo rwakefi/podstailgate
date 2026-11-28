@@ -1,6 +1,6 @@
 {
   "season": 2026,
-  "note": "Edit this file to add games. Each game: date (YYYY-MM-DD), opponent, home (true/false), time (kickoff or tailgate window, or \"TBD\"), menu, chef (optional), status (upcoming|final), result (optional, e.g. \"W 24-17\"), preview (optional; shown on the home page when this is the next game — a single string, or an array of strings for multiple paragraphs; the first paragraph renders as a centered bold lead-in), gallery (optional slug that matches an entry in galleries.json). edition (optional; a special look for one game only, e.g. {\"theme\":\"halloween\", \"label\", \"font\", \"themeColor\", \"headerQuote\", \"hero\":{...}, \"announcement\", \"feature\":{kicker,title,text,events:[{title,text}]}}). It applies only while that game is the next tailgate, then the site reverts to normal automatically.",
+  "note": "Edit this file to add games. Each game: date (YYYY-MM-DD), opponent, home (true/false), time (kickoff or tailgate window, or \"TBD\"), menu, chef (optional), status (upcoming|final), result (optional, e.g. \"W 24-17\"), preview (optional; shown on the home page when this is the next game — a single string, or an array of strings for multiple paragraphs; the first paragraph renders as a centered bold lead-in), gallery (optional slug that matches an entry in galleries.json). edition (optional; a special look for one game only, e.g. {\"theme\":\"halloween\", \"label\", \"font\", \"themeColor\", \"headerQuote\", \"hero\":{...}, \"announcement\", \"feature\":{kicker,title,text,events:[{title,text}]}}). It applies only while that game is the next tailgate, then the site reverts to normal automatically. og (optional; link-preview overrides for this game: {\"image\",\"title\",\"description\"}. Leave it out and scripts/build-og.py makes the preview card automatically).",
   "games": [
     {
       "date": "2026-09-05",
@@ -111,6 +111,10 @@
             }
           ]
         }
+      },
+      "og": {
+        "image": "assets/img/og-halloween-2026.webp",
+        "description": "Arkansas vs. Missouri, Oct 31. Costume contest, chili cook-off & live music in the Gardens. We Never Lose a Tailgate. Boo."
       }
     },
     {

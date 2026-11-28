@@ -1,0 +1,49 @@
+name: Update link preview
+
+# Keeps the text/social link preview (og:image + title) pointed at the next game.
+# Runs whenever the schedule changes, and every morning so it rolls over after game day.
+on:
+  push:
+    branches: [main]
+    paths:
+      - data/schedule.json
+      - data/site.json
+      - scripts/build-og.py
+      - assets/img/logo.webp
+  schedule:
+    - cron: "17 11 * * *" # ~5-6 AM Central
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+
+concurrency:
+  group: og-preview
+  cancel-in-progress: false
+
+jobs:
+  og:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install pillow
+      - run: python3 scripts/build-og.py
+      - name: Commit if the preview changed
+        run: |
+          git add index.html assets/img/og
+          if git diff --cached --quiet; then echo "Preview already current"; exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Link preview: next game"
+          git pull --rebase origin main
+          git push
+          echo "CHANGED=1" >> "$GITHUB_ENV"
+      - name: Nudge GitHub Pages to redeploy
+        if: env.CHANGED == '1'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api -X POST "repos/${{ github.repository }}/pages/builds" || true
